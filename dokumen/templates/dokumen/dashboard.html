@@ -1,0 +1,93 @@
+{% extends 'dokumen/base.html' %}
+{% load static %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block styles %}
+<style>
+    
+    .main-panel {
+        background-image: url("{% static 'img/My Logo/drupadi_bg.png' %}");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        padding-top: 0 !important;
+        {% comment %} border-radius: 10px; {% endcomment %}      
+    }
+
+    .container {
+        background: none;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 85vh;
+    }
+
+    .dashboard-content {
+        text-align: center;
+    }
+
+
+    .dashboard-content h1 {
+        color: white;
+        text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.8);
+        font-size: 2.8rem;
+        font-weight: 700;
+        margin-bottom: 30px;
+    }
+
+    .card-container {
+        display: flex;
+        gap: 25px;
+        justify-content: center;
+    }
+
+    .card {
+        background-color: rgba(255, 255, 255, 0.9); 
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        text-decoration: none;
+        color: #333;
+        transition: transform 0.2s;
+        width: 200px; 
+    }
+    .card:hover {
+        transform: translateY(-10px);
+    }
+    .card h2 {
+        margin: 0;
+        color: #007bff;
+        font-size: 1.2rem;
+    }
+    .card p {
+        font-size: 2.5em;
+        margin: 10px 0;
+        font-weight: 600;
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+    <div class="dashboard-content">
+        <h1>Selamat Datang di Sistem Arsip</h1>
+        
+        <div class="card-container">
+            <div class="card">
+                <h2>Total Dokumen</h2>
+                <p>{{ jumlah_dokumen }}</p>
+            </div>
+
+            <a href="{% url 'daftar_dokumen' %}" class="card">
+                <h2>Lihat Arsip</h2>
+                <p>📂</p>
+            </a>
+
+            <a href="{% url 'upload_dokumen' %}" class="card">
+                <h2>Upload Baru</h2>
+                <p>📤</p>
+            </a>
+        </div>
+    </div>
+{% endblock %}

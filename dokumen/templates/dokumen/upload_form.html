@@ -1,0 +1,43 @@
+{% extends 'dokumen/base.html' %}
+
+{% block title %}Daftar Arsip{% endblock %}
+
+{% block content %}
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title" >Upload Arsip Dokumen Baru</div>
+            </div>
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data">
+                    
+                    {% csrf_token %}
+
+                    <div class="form-group form-inline">
+                        <label for="{{ form.judul.id_for_label }}" class="col-md-3 col-form-label">{{ form.judul.label }}</label>
+                        {{ form.judul }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.deskripsi.id_for_label }}" class="form-label">{{ form.deskripsi.label }}</label>
+                        {{ form.deskripsi }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.file_dokumen.id_for_label }}" class="form-label">{{ form.file_dokumen.label }}</label>
+                        {{ form.file_dokumen }}
+                    </div>
+                    
+                    <div class="card-action">
+                        <button type="submit" class="btn btn-success">Upload</button>
+                        <a href="{% url 'daftar_dokumen' %}" class="btn btn-danger">Batal</a>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block script %}
+{% endblock %}

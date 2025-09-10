@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+
+# Django
+*.log
+*.pot
+*.pyo
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv/
+.env/
+
+# IDE / Editor
+.vscode/
+.idea/
+
+# File Rahasia
+*.env
+.env.*
